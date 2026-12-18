@@ -39,6 +39,14 @@ src/aquario_sigaa_connector/ Contratos, segurança, provider e execução
 tests/                       Testes unitários e testes HTTP sobre ASGI
 ```
 
+## Autenticação ALTCHA
+
+O login UFPB usa o suporte ALTCHA do `sigaa-tools`, com revisão completa fixada em `pyproject.toml`. O cliente resolve a prova de trabalho e a envia junto às credenciais, na mesma sessão HTTP, sem exigir intervenção no formulário do Aquário e sem transferir cookies ao navegador.
+
+O adaptador seleciona explicitamente a instituição UFPB. Desafios não suportados ou fora dos limites retornam falha de disponibilidade; páginas desconhecidas retornam resposta inválida. Essas falhas não são tratadas automaticamente como senha incorreta. Os limites de um worker e de duração total continuam aplicados, inclusive durante a resolução do desafio.
+
+Os testes de contrato usam desafios sintéticos e transporte HTTP controlado; não precisam de credenciais de aluno. A importação real deve ser iniciada pelo próprio usuário na tela Aquário.
+
 ## Dependência upstream
 
 O projeto não copia parsers ou regras de navegação do SIGAA. Ele instala [`sigaa-tools`](https://github.com/PucaVaz/sigaa-tools), criado por Puca Vaz, diretamente do GitHub por um commit completo fixado em `pyproject.toml`.

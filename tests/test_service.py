@@ -41,6 +41,7 @@ def test_default_provider_uses_a_longer_read_timeout(monkeypatch):
 
     assert captured["username"] == USERNAME
     assert captured["password"] == PASSWORD
+    assert captured["institution"] == "ufpb"
     timeout = captured["timeout"]
     assert isinstance(timeout, httpx.Timeout)
     assert timeout.connect == 10.0

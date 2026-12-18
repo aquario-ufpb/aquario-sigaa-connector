@@ -45,7 +45,7 @@ SIGAA_HTTP_TIMEOUT = httpx.Timeout(60.0, connect=10.0)
 
 
 def _create_sigaa_client(username: str, password: str) -> SigaaClient:
-    return SigaaClient(username, password, timeout=SIGAA_HTTP_TIMEOUT)
+    return SigaaClient(username, password, timeout=SIGAA_HTTP_TIMEOUT, institution="ufpb")
 
 
 @dataclass(frozen=True, slots=True)
